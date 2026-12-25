@@ -96,5 +96,31 @@ def restore(num):
     return send_file(BytesIO(row[1]), mimetype='application/octet-stream', as_attachment=True, download_name=row[0])
 
 
+@app.get('/api/diff/<int:num>')
+def compare_versions(num):
+    from difflib import unified_diff
+    with closing(sqlite3.connect(database)) as db:
+        versions = db.execute("""
+            SELECT id, length(body), substr(body,1,32768)
+            FROM versions JOIN blobs USING(digest)
+            WHERE name=(SELECT name FROM versions WHERE id=?) AND id<=?
+            ORDER BY id DESC LIMIT 2""", (num, num)).fetchall()
+    if len(versions) != 2:
+        return {'error': 'No previous version.'}, 404
+    try:
+        lines = []
+        for _, size, body in reversed(versions):
+            if size > 32768 or b'\0' in body:
+                raise ValueError
+            text = body.decode('utf-8').splitlines()
+            if len(text) > 500:
+                raise ValueError
+            lines.append(text)
+    except ValueError:
+        return {'error': 'Compare supports UTF-8 text up to 32 KiB and 500 lines.'}, 422
+    diff = unified_diff(*lines, fromfile='Previous', tofile='Selected', lineterm='')
+    return {'diff': '\n'.join(diff) or 'No line changes. Line endings are ignored.'}
+
+
 if __name__ == "__main__":
     app.run(port=4319)

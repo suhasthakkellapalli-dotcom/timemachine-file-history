@@ -76,3 +76,8 @@ Only top-level files up to 5 MiB are captured. Intermediate edits can be missed.
 ### 16. What would you build next?
 
 I would add retention controls and a separate backup destination.
+
+
+## Release walkthrough
+
+Select Compare with previous on a saved version to see a unified diff. GET /api/diff/{id} compares adjacent versions of the same name. The endpoint accepts UTF-8 text up to 32 KiB and 500 lines per version. Binary files remain downloadable.

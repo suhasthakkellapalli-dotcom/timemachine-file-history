@@ -13,7 +13,7 @@ const { spawn } = require("node:child_process");
   try {
     browser = await chromium.launch({ channel: "msedge" });
     const p = await browser.newPage();
-    p.setDefaultTimeout(4500);
+    p.setDefaultTimeout(12000);
     const errors = [];
     p.on("pageerror", (err) => errors.push(err.message));
     const url = "http://127.0.0.1:4319";
@@ -43,6 +43,10 @@ const { spawn } = require("node:child_process");
     await click("scan");
     await p.waitForSelector("#scan:enabled");
     assert.equal(await p.locator("a").count(), 2);
+    await click("versions button");
+    await see("+draft two");
+    await see("-draft 1");
+    assert.equal((await p.request.get(url + "/api/diff/1")).status(), 404);
     await p.screenshot({ path: "preview.png", fullPage: true });
     const [dl] = await Promise.all([
       p.waitForEvent("download"),

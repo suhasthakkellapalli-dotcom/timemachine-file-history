@@ -90,6 +90,28 @@ function render() {
         a,
         element("p", ""),
       );
+      if (i + 1 < item.versions.length) {
+        const btn = element("button", "Compare with previous", "light");
+        const diff = element("pre", "");
+        btn.onclick = async () => {
+          if (diff.textContent) {
+            diff.textContent = "";
+            btn.textContent = "Compare with previous";
+            return;
+          }
+          btn.disabled = true;
+          diff.textContent = "Comparing…";
+          try {
+            diff.textContent = (await api("diff/" + v.id)).diff;
+          } catch (err) {
+            diff.textContent = err.message;
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Close comparison";
+          }
+        };
+        entry.append(btn, diff);
+      }
       $("versions").append(entry);
     });
   }

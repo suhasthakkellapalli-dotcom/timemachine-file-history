@@ -2,6 +2,10 @@
 
 Place files in the Tracked folder beside Run.cmd. While this page is open, it scans every five seconds. Restore downloads a separate copy.
 
+## Try this feature
+
+Select Compare with previous on a saved version to see a unified diff. GET /api/diff/{id} compares adjacent versions of the same name. The endpoint accepts UTF-8 text up to 32 KiB and 500 lines per version. Binary files remain downloadable.
+
 ## Quick demonstration
 
 Save a small proposal.txt in Tracked, scan, edit, scan again and restore the first version as a download.
@@ -56,4 +60,4 @@ node test.cjs
 
 Only top-level files up to 5 MiB are captured. Intermediate edits can be missed. Renames create a separate history. Old data is retained locally without encryption or automatic pruning. I would add retention controls and a separate backup destination.
 
-Recommended license is MIT. Review before adding a license. See [interview guide](INTERVIEW.md).
+See [interview guide](INTERVIEW.md).
