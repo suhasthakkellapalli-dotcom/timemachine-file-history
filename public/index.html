@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>TimeMachine</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <b>TimeMachine</b
+      ><small>LOCAL WORKSPACE &nbsp; / &nbsp; TIMEMACHINE</small>
+    </header>
+    <h1>File history</h1>
+    <p>
+      Place files in the Tracked folder beside Run.cmd. While this page is open,
+      it scans every five seconds. Restore downloads a separate copy.
+    </p>
+    <output id="status" role="alert"></output>
+    <div class="row">
+      <small id="stamp">Reading history…</small
+      ><button id="scan">Scan now</button>
+    </div>
+    <div class="grid">
+      <section>
+        <h2>Tracked files</h2>
+        <div id="files"></div>
+      </section>
+      <section>
+        <h2 id="selected">Versions</h2>
+        <div id="versions">Select a file to see its history.</div>
+      </section>
+    </div>
+    <article>
+      <small>LOCAL ARCHIVE</small><strong>Keep the originals</strong>Only
+      top-level, regular files up to 5 MiB are captured. Deleted files remain in
+      history. Versions are stored unencrypted in versions.sqlite.
+    </article>
+  </main>
+  <script src="app.js" defer></script>
+</html>
